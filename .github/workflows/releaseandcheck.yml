@@ -77,3 +77,16 @@ jobs:
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  append-release-sponsors:
+    name: Append public sponsors to release notes
+    needs: [publish]
+    if: success() && !contains(github.ref_name, 'rolling')
+    permissions:
+      contents: write
+    uses: flushwhy/flushwhy/.github/workflows/append-release-sponsors.yml@main
+    with:
+      tag: ${{ github.ref_name }}
+      repository: ${{ github.repository }}
+    secrets:
+      SPONSORS_TOKEN: ${{ secrets.SPONSORS_TOKEN }}
